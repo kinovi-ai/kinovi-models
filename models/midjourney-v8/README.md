@@ -96,7 +96,7 @@ Response `200 OK` — the task is queued and credits are reserved. Use `taskId` 
 | Field | Type | Default | Description |
 |:--|:--|:--|:--|
 | `model` | `string` | **required** | Must be `"midjourney-v8"`. |
-| `inputs.prompt` | `string` | **required** | What to generate, or how to restyle the reference image. Midjourney `--flags` written inline are honoured; the prompt is trimmed to 6,000 characters if longer. |
+| `inputs.prompt` | `string` | **required** | What to generate, or how to restyle the reference image. Midjourney `--flags` written inline are honoured. The full prompt sent to Midjourney — your text plus the `--flags` added for the other inputs — is capped at 1,024 characters; if longer, your text is trimmed and the flags are kept. |
 | `inputs.uploadedUrls` | `string[]` | – | At most 1 publicly reachable reference image URL. Omit for pure text-to-image. A URL that cannot be fetched is ignored and the task runs without it; an image rejected by Midjourney's image filters ends the task in `fail`. |
 | `inputs.aspectRatio` | `string` | `1:1` | `1:1` · `3:2` · `2:3` · `4:3` · `3:4` · `4:5` · `5:4` · `16:9` · `9:16` · `21:9`. A value outside this list is not rejected — the task runs at `1:1`. Each value maps to a fixed output size; see below. |
 | `inputs.stylize` | `integer` | – | Optional. 0–1000. Higher is more stylized. |
